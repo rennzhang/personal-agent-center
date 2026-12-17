@@ -1,0 +1,18 @@
+# Local inputs, personal instructions and state
+/workspace/*
+!/workspace/README.md
+/.pac/
+/.oh-my-experience/
+.env
+.env.*
+*.local.*
+*.log
+.DS_Store
+
+# Only ship the built-in onboarding skill and thin host guides
+/.agent/skills/*
+!/.agent/skills/setup/
+/.claude/*
+!/.claude/README.md
+/.codex/*
+!/.codex/README.md

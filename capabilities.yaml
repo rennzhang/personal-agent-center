@@ -1,0 +1,115 @@
+{
+  "revision": "cfc6a9b61d78e92edb99053b4c228db8a8a6bff3",
+  "capabilities": [
+    {
+      "name": "setup",
+      "kind": "skill",
+      "summary": "Initialize this workspace with an AI agent",
+      "triggers": ["set up", "initialize", "初始化", "搭建指挥中心"],
+      "entry": ".agent/skills/setup/SKILL.md"
+    },
+    {
+      "name": "tasks",
+      "kind": "command",
+      "summary": "List unchecked Markdown tasks",
+      "triggers": ["open tasks", "unfinished", "待办", "未完成"],
+      "entry": "modules/tools/tasks/cli.mjs"
+    },
+    {
+      "name": "doc-reviewer",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Review a document for gaps and clarity",
+      "triggers": ["review docs", "审阅文档", "文档评审"],
+      "entry": ".agent/skills/doc-reviewer/SKILL.md"
+    },
+    {
+      "name": "doc-writer",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Draft or revise technical documents",
+      "triggers": ["write docs", "写文档", "写 README"],
+      "entry": ".agent/skills/doc-writer/SKILL.md"
+    },
+    {
+      "name": "doubao-exporter",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Export a shared Doubao conversation",
+      "triggers": ["doubao share", "豆包导出", "导出豆包"],
+      "entry": ".agent/skills/doubao-exporter/SKILL.md"
+    },
+    {
+      "name": "eli5",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Explain a concept with an HTML illustration",
+      "triggers": ["visual explanation", "图解"],
+      "entry": ".agent/skills/eli5/SKILL.md"
+    },
+    {
+      "name": "image-to-design",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Extract design guidance from a reference image",
+      "triggers": ["reference image", "参考图", "截图还原"],
+      "entry": ".agent/skills/image-to-design/SKILL.md"
+    },
+    {
+      "name": "model-conductor",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Plan roles and coordinate multiple models",
+      "triggers": ["orchestrate", "多模型编排"],
+      "entry": ".agent/skills/model-conductor/SKILL.md"
+    },
+    {
+      "name": "party-review",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Cross-review work with multiple models",
+      "triggers": ["cross-review", "联合审查"],
+      "entry": ".agent/skills/party-review/SKILL.md"
+    },
+    {
+      "name": "research-propose",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Compare technical approaches and plan a trial",
+      "triggers": ["technical research", "技术调研", "技术选型"],
+      "entry": ".agent/skills/research-propose/SKILL.md"
+    },
+    {
+      "name": "shopping-advisor",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Compare offers and total cost",
+      "triggers": ["compare prices", "比价", "哪款划算"],
+      "entry": ".agent/skills/shopping-advisor/SKILL.md"
+    },
+    {
+      "name": "skill-reflection",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Review a skill for blind spots",
+      "triggers": ["review skill", "技能复盘"],
+      "entry": ".agent/skills/skill-reflection/SKILL.md"
+    },
+    {
+      "name": "team-compete",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Compare competing team solutions",
+      "triggers": ["team competition", "团队竞赛"],
+      "entry": ".agent/skills/team-compete/SKILL.md"
+    },
+    {
+      "name": "ui-craft",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Design and refine a user interface",
+      "triggers": ["design UI", "界面设计", "打磨界面"],
+      "entry": ".agent/skills/ui-craft/SKILL.md"
+    }
+  ]
+}
