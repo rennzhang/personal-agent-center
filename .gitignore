@@ -9,9 +9,10 @@
 *.log
 .DS_Store
 
-# Only ship the built-in onboarding skill and thin host guides
+# Only ship built-in skills and thin host guides
 /.agent/skills/*
 !/.agent/skills/setup/
+!/.agent/skills/capability-sync/
 /.claude/*
 !/.claude/README.md
 /.codex/*

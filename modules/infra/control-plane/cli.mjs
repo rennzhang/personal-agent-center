@@ -2,11 +2,13 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { inspect, loadMap, search } from './map.mjs';
+import { audit } from './audit.mjs';
 import { install } from './install.mjs';
 import { local, stat } from './paths.mjs';
 
 const help = `Run from the project root with ${process.argv[2]}
   capabilities [--query TEXT] [--format json]    Find active or optional entries
+  capabilities audit [--format json]             Check entries and flag skills for review
   read NAME                                      Print one installed skill
   tasks FILE                                     List open Markdown tasks
   init [--language en|zh-CN] [--apply]           Preview or create local preferences
@@ -78,6 +80,7 @@ function main([command, ...args]) {
   if (!command || ['help', '-h', '--help'].includes(command)) return console.log(help);
   if (stat(local('.pac/installing'))) throw new Error('Install in progress or interrupted. Inspect .pac/installing.');
   const map = loadMap();
+  if (command === 'capabilities' && args[0] === 'audit') return audit(map, args.slice(1));
   if (command === 'skills' && args[0] !== 'list') return install(map, args[0], args.slice(1));
 
   const state = inspect(map, {

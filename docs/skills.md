@@ -34,11 +34,15 @@ node .agent/skills/shopping-advisor/scripts/compare-prices.mjs .agent/skills/sho
 
 ## 还有哪些技能可选
 
-PAC 自带初始化技能 `setup`。另外 12 个公开技能按需安装，运行 `./bin/axon skills list` 可以查看本地状态和版本。
+PAC 自带初始化技能 `setup` 和能力地图复核技能 `capability-sync`。另外 18 个公开技能按需安装，运行 `./bin/axon skills list` 可以查看本地状态和版本。
 
 | 想做的事 | 技能名称 |
 | --- | --- |
 | 起草或审阅文档 | 写作 `doc-writer`、审阅 `doc-reviewer` |
+| 整理工作记录和笔记 | 周报与月报 `work-report`、提炼笔记 `distill` |
+| 做海报和分享图 | `poster` |
+| 对照别人的做法改进工具 | 对照学习 `learn-from`、设计命令行接口 `agent-cli-design` |
+| 创建或评估技能 | `skill-creator` |
 | 解释概念或做设计 | 图解 `eli5`、分析参考图 `image-to-design`、设计界面 `ui-craft` |
 | 比较不同选择 | 技术调研 `research-propose`、购物比价 `shopping-advisor` |
 | 让多个模型协作 | 分工 `model-conductor`、联合审查 `party-review`、方案竞选 `team-compete` |

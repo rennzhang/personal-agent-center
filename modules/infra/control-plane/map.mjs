@@ -4,18 +4,22 @@ import { checkSkill, namePattern, packageState, receipts, revisionPattern } from
 
 const reserved = new Set(['capabilities', 'check', 'constructor', 'doctor', 'help', 'init', 'read', 'skills']);
 
+export function checkName(name, names) {
+  if (typeof name !== 'string' || !namePattern.test(name) || reserved.has(name) || names.has(name)) {
+    throw new Error('Invalid, reserved or duplicate capability: ' + name);
+  }
+}
+
 export function loadMap() {
   const map = JSON.parse(readFileSync(local('capabilities.yaml'), 'utf8'));
   if (!Array.isArray(map?.capabilities) || typeof map.revision !== 'string' || !revisionPattern.test(map.revision)) {
     throw new Error('Expected a capabilities array and a full Git revision in capabilities.yaml');
   }
-  const names = new Set(reserved);
+  const names = new Set();
   const entries = new Set();
   for (const item of map.capabilities) {
     const { name, kind, summary, entry, triggers, source } = item;
-    if (typeof name !== 'string' || !namePattern.test(name) || names.has(name)) {
-      throw new Error('Invalid, reserved or duplicate capability: ' + name);
-    }
+    checkName(name, names);
     names.add(name);
     if (typeof summary !== 'string' || !summary.trim() || !Array.isArray(triggers) ||
         !triggers.length || triggers.some(t => typeof t !== 'string' || !t.trim())) {
@@ -57,15 +61,16 @@ export function inspect(map, { verifyAll = false, readSkill } = {}) {
       return { ...item, status: 'broken' };
     }
   });
-  for (const name of Object.keys(records)) {
+  const installed = Object.keys(records);
+  for (const name of installed) {
     if (!capabilities.some(item => item.source === 'public' && item.name === name)) {
       problems.push('Installed skill missing from public map: ' + name);
     }
   }
-  return { capabilities, problems };
+  return { capabilities, problems, installed };
 }
 
-function normalize(text) {
+export function normalize(text) {
   return text.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 

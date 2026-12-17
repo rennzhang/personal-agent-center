@@ -50,9 +50,11 @@ I also keep short lessons for recurring situations. For example, previewing remi
 
 ## What you get
 
-On December 17, 2026 my personal map listed **80 entries** covering 51 Skills, 20 commands, 7 agents and 2 extensions. I counted **47 distinct Skill directories** in my shared folder. The map also points into other modules and external locations.
+On December 17, 2026 my personal map listed **81 entries** covering 52 Skills, 20 commands, 7 agents and 2 extensions. I counted **48 distinct Skill directories** in my shared folder. The map also points into other modules and external locations.
 
-I’ve separately published [12 optional Skills](https://github.com/rennzhang/skills), some adapted or renamed for public use. Your copy starts with **one built-in setup Skill and a working checklist command**. All 12 optional packages appear in the map and zero come preinstalled. My reporting workflow, personal knowledge, session history, scheduled jobs and notifications stay in my own environment.
+Your copy comes with setup, a [map review Skill](docs/capability-map.md) and a checklist command. Run `./bin/axon capabilities audit` to find broken entries, unlisted Skills and overlapping triggers. Your agent can suggest changes for you to review. The audit leaves the map untouched.
+
+The map also lists [18 optional Skills](https://github.com/rennzhang/skills). Install the ones you want. For example, use `work-report` to draft a weekly update, `distill` to turn a conversation into notes or `poster` to make a graphic. You choose which sources to share and where the results go.
 
 ## Build your own
 
@@ -64,7 +66,7 @@ Review the plan and choose the offline checklist. After approval the agent saves
 
 If the agent needs a starting point, ask it to read `AGENTS.md` at the project root. The guides are in Chinese. You can ask the agent to walk you through them in English.
 
-Next, try [turning weekly reports into a Skill](docs/README.md). Start with the three fictional notes in the guide. Then open a new session and check whether the agent follows your instructions when you just ask for a weekly report.
+Next, try [writing a weekly report from three fictional notes](docs/README.md). Open a new session to check whether the agent can find your saved preferences.
 
 ### Try it in a terminal
 

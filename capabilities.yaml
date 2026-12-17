@@ -1,5 +1,5 @@
 {
-  "revision": "cfc6a9b61d78e92edb99053b4c228db8a8a6bff3",
+  "revision": "8c3999cd142e2d006367a34b95a081193a32744a",
   "capabilities": [
     {
       "name": "setup",
@@ -9,11 +9,66 @@
       "entry": ".agent/skills/setup/SKILL.md"
     },
     {
+      "name": "capability-sync",
+      "kind": "skill",
+      "summary": "Audit the capability map and review local skills and shared triggers",
+      "triggers": ["audit the capability map", "review the capability map", "能力地图", "未登记技能", "触发词冲突"],
+      "entry": ".agent/skills/capability-sync/SKILL.md"
+    },
+    {
       "name": "tasks",
       "kind": "command",
       "summary": "List unchecked Markdown tasks",
       "triggers": ["open tasks", "unfinished", "待办", "未完成"],
       "entry": "modules/tools/tasks/cli.mjs"
+    },
+    {
+      "name": "agent-cli-design",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Design or review a CLI for agents",
+      "triggers": ["design a CLI", "review a CLI", "优化 CLI", "设计 CLI", "审查命令行接口"],
+      "entry": ".agent/skills/agent-cli-design/SKILL.md"
+    },
+    {
+      "name": "distill",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Turn source material into traceable notes",
+      "triggers": ["distill notes", "提炼笔记", "整理对话", "知识蒸馏"],
+      "entry": ".agent/skills/distill/SKILL.md"
+    },
+    {
+      "name": "learn-from",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Compare a specific reference with your own workflow",
+      "triggers": ["learn from", "借鉴", "能学到什么"],
+      "entry": ".agent/skills/learn-from/SKILL.md"
+    },
+    {
+      "name": "poster",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Turn material into an editable poster or a PNG",
+      "triggers": ["make a poster", "做海报", "生成海报", "信息长图"],
+      "entry": ".agent/skills/poster/SKILL.md"
+    },
+    {
+      "name": "skill-creator",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Create or evaluate a reusable skill",
+      "triggers": ["create a skill", "创建技能", "评估技能", "改造 skill"],
+      "entry": ".agent/skills/skill-creator/SKILL.md"
+    },
+    {
+      "name": "work-report",
+      "kind": "skill",
+      "source": "public",
+      "summary": "Collect evidence and write weekly or monthly reports",
+      "triggers": ["weekly report", "monthly report", "写周报", "周报", "双周报", "月报", "工作汇报"],
+      "entry": ".agent/skills/work-report/SKILL.md"
     },
     {
       "name": "doc-reviewer",
